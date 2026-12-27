@@ -1,0 +1,6 @@
+# Pinned deliberately. An unpinned version means the deployed app may
+# compute different numbers from the one that passed validation, with
+# nothing in the repository to record that anything changed.
+rdkit==2026.9.3
+streamlit==1.69.0
+pandas==3.0.5

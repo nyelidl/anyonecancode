@@ -1,0 +1,3 @@
+PASS: batch output matches all eight saved rows.
+PASS: ethanol, aspirin, sodium acetate, acetate, acetic acid and invalid input.
+PASS: CSV upload and header-only CSV handling.

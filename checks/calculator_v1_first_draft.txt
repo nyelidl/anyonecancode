@@ -1,0 +1,66 @@
+PASS Ethanol
+PASS Caffeine
+PASS Acetic acid
+PASS Sodium acetate
+PASS L-alanine
+PASS D-alanine
+PASS 2-Pyridone
+PASS 2-Hydroxypyridine
+'C1CC' ArgumentError Python argument types in
+FAIL reject 'C1CC'
+FAIL reject ''
+'   ' ArgumentError Python argument types in
+FAIL reject '   '
+None TypeError No registered converter was able to produce a C++ rvalue of type std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> > from this Python object of type NoneType
+FAIL reject None
+PASS Ethanol Molecular Weight
+PASS Ethanol LogP
+PASS Ethanol TPSA
+FAIL Ethanol formula, charge, fragments and H-bond counts
+PASS Caffeine Molecular Weight
+PASS Caffeine LogP
+PASS Caffeine TPSA
+FAIL Caffeine formula, charge, fragments and H-bond counts
+PASS Acetic acid Molecular Weight
+PASS Acetic acid LogP
+PASS Acetic acid TPSA
+FAIL Acetic acid formula, charge, fragments and H-bond counts
+PASS Sodium acetate Molecular Weight
+PASS Sodium acetate LogP
+PASS Sodium acetate TPSA
+FAIL Sodium acetate formula, charge, fragments and H-bond counts
+PASS L-alanine Molecular Weight
+PASS L-alanine LogP
+PASS L-alanine TPSA
+FAIL L-alanine formula, charge, fragments and H-bond counts
+PASS D-alanine Molecular Weight
+PASS D-alanine LogP
+PASS D-alanine TPSA
+FAIL D-alanine formula, charge, fragments and H-bond counts
+PASS 2-Pyridone Molecular Weight
+PASS 2-Pyridone LogP
+PASS 2-Pyridone TPSA
+FAIL 2-Pyridone formula, charge, fragments and H-bond counts
+PASS 2-Hydroxypyridine Molecular Weight
+PASS 2-Hydroxypyridine LogP
+PASS 2-Hydroxypyridine TPSA
+FAIL 2-Hydroxypyridine formula, charge, fragments and H-bond counts
+FAIL L-alanine configuration (fixed input order)
+FAIL D-alanine configuration (fixed input order)
+FAIL unassigned alanine
+FAIL whole salt policy
+'CC(=O)[O-].[Na+]' TypeError calculate_properties() got an unexpected keyword argument 'strip_salts'
+FAIL acetate after fragment selection
+PASS Ethanol repeatability
+PASS Caffeine repeatability
+PASS Acetic acid repeatability
+PASS Sodium acetate repeatability
+PASS L-alanine repeatability
+PASS D-alanine repeatability
+PASS 2-Pyridone repeatability
+PASS 2-Hydroxypyridine repeatability
+L1 8/8
+L2 0/4
+L3 24/24
+L4 0/13
+L5 8/8

@@ -1,0 +1,636 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anyone Can Code: A Practical Guide to Vibe Coding in Computational Chemistry</title><style>body{max-width:760px;margin:auto;padding:4vw;color:#192c3c;font:17px/1.55 Arial,sans-serif;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2;color:#145666}h1{margin-top:1.5em}table{border-collapse:collapse}td,th{padding:.42em;border-bottom:1px solid #adbac1;text-align:left}blockquote,pre{padding:12px;background:#eff6f7;border-left:3px solid #126471;margin:10px 0;white-space:pre-wrap}img{max-width:100%}</style><h1 id="supporting-information">Supporting Information</h1>
+<h2
+id="anyone-can-code-a-practical-guide-to-vibe-coding-in-computational-chemistry">Anyone
+Can Code: A Practical Guide to Vibe Coding in Computational
+Chemistry</h2>
+<p>Kowit Hengphasatporn* and Yasuteru Shigeta<br />
+Center for Computational Sciences, University of Tsukuba, 1-1-1
+Tennodai, Tsukuba, Ibaraki 305-8577, Japan<br />
+*Correspondence: <a
+href="mailto:kowith@ccs.tsukuba.ac.jp">kowith@ccs.tsukuba.ac.jp</a></p>
+<h1 id="s1-getting-started">S1. Getting started</h1>
+<p>Build a calculator that reads a chemical structure, then extend it to
+a file and a web app. Begin with a result you can check by hand. Ethanol
+(CCO) should give 46.07 g/mol.</p>
+<h2 id="choose-a-starting-point">Choose a starting point</h2>
+<p>To run the supplied examples, go to S3 after setup. No AI account is
+needed. To write your own program, follow P1–P8 in S2. The two routes
+use the same tests in S4.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>What you will do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S2</td>
+<td>Turn a question into instructions for a coding agent.</td>
+</tr>
+<tr class="even">
+<td>S3</td>
+<td>Calculate one molar mass and process eight CSV rows.</td>
+</tr>
+<tr class="odd">
+<td>S4</td>
+<td>Reproduce Figure 1c and explain Figure 2.</td>
+</tr>
+<tr class="even">
+<td>S5</td>
+<td>Check the Streamlit app and optionally share it.</td>
+</tr>
+<tr class="odd">
+<td>S6</td>
+<td>Record versions, decisions and test results.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-the-notebook-in-google-colab">Run the notebook in Google
+Colab</h2>
+<p>Download the repository ZIP from GitHub and extract it. Open the folder containing README.md. At <a
+href="https://colab.research.google.com/">https://colab.research.google.com/</a>
+choose File → Upload notebook and open Anyone_Can_Code.ipynb. A CPU
+runtime is sufficient. Review each cell before running it. The notebook
+contains the scripts and data for S3–S4. Save your results before the
+temporary runtime ends. The web application in S5 runs separately.</p>
+<h2 id="or-use-python-on-your-computer">Or use Python on your
+computer</h2>
+<p>Open a terminal in the extracted folder containing README.md. Use
+Python 3.12. On macOS or Linux, run the following commands one at a
+time.</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r si/requirements.txt</code></pre>
+<p>In Windows PowerShell, use py -3.12 -m venv .venv and then
+..venv\Scripts\Activate.ps1 before the same installation command. Run
+all later commands from the folder containing README.md.</p>
+<h1 id="s2-a-conversation-in-eight-prompts">S2. A conversation in eight
+prompts</h1>
+<h2 id="p1-describe-the-task">P1. Describe the task</h2>
+<p>Use your preferred language. Choose either version of each prompt.
+The examples expand the short prompts in Figure 1a. Begin with a
+conversation before deciding which program to build.</p>
+<blockquote>
+<p>I want to calculate molecular properties. Before writing code, ask me
+one question at a time about the input, the output and possible errors.
+Start with molar mass from SMILES strings. Summarize my answers and the
+units for me to check.</p>
+</blockquote>
+<blockquote>
+<p>分子の性質を計算したいです。まず、SMILES
+からモル質量を求めたいです。コードを書く前に、入力、出力、想定されるエラーについて一つずつ質問してください。最後に、私の回答と単位をまとめてください。</p>
+</blockquote>
+<p>Check that the input represents a chemical structure and that the
+requested molar mass is in g/mol. If you translate the instructions,
+check the chemical names, charges and units again.</p>
+<h2 id="p2-decide-which-species-to-keep">P2. Decide which species to
+keep</h2>
+<blockquote>
+<p>Keep both ions of a salt by default. What should happen if a
+structure is invalid? Ask how to handle an unspecified stereocentre.
+Write one test for each decision.</p>
+</blockquote>
+<blockquote>
+<p>塩は原則として両方のイオンを保持してください。構造が無効な場合はどう処理しますか。立体配置が指定されていない場合の扱いも私に確認し、各判断に対してテストを一つずつ提案してください。</p>
+</blockquote>
+<p>Check your decisions against S4. For sodium acetate, the complete
+input has charge 0. Selecting acetate alone gives −1. An invalid row
+must remain visible in the output.</p>
+<h2 id="prepare-the-agent">Prepare the agent</h2>
+<p>A chat assistant such as ChatGPT, Claude or Gemini can draft the
+instructions. You can continue there or use a coding agent such as
+Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor or Google
+Antigravity. You only need one suitable tool.</p>
+<p>Give the agent a separate working folder. Where supported, save the
+following rules as project instructions or a reusable skill. You can
+also paste them into the conversation. No plugin is required.</p>
+<blockquote>
+<p>Keep every row. Never invent stereochemistry or add a proton without
+an explicit instruction. Leave the supplied scripts, tests and reference
+data unchanged. Explain any proposed change to a chemical rule.</p>
+</blockquote>
+<h2 id="p3-prepare-the-coding-prompt">P3. Prepare the coding prompt</h2>
+<blockquote>
+<p>Combine our decisions and the specification below into one prompt for
+a coding agent that cannot see this conversation. Use Python 3.12 and
+RDKit 2026.09.3. List any unresolved questions. Wait for my review
+before writing code.</p>
+</blockquote>
+<blockquote>
+<p>これまでの決定事項と下の仕様をまとめ、この会話を知らないコーディングエージェント向けの指示文を作ってください。Python
+3.12 と RDKit 2026.09.3
+を使用します。未決定の項目を挙げ、私が確認するまでコードは書かないでください。</p>
+</blockquote>
+<h3 id="copy-these-requirements-with-p3">Copy these requirements with
+P3</h3>
+<p>Define calculate_properties(smiles, strip_salts=False). Return a
+Python dictionary. Use the exact field names below so that the checker
+can read your results.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Output field</th>
+<th>Method or rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Molecular Weight</td>
+<td>Descriptors.MolWt. Report the molar mass in g/mol.</td>
+</tr>
+<tr class="even">
+<td>LogP</td>
+<td>Crippen.MolLogP. This is a calculated estimate.</td>
+</tr>
+<tr class="odd">
+<td>TPSA</td>
+<td>rdMolDescriptors.CalcTPSA, in Å².</td>
+</tr>
+<tr class="even">
+<td>H-Bond Donors</td>
+<td>rdMolDescriptors.CalcNumHBD</td>
+</tr>
+<tr class="odd">
+<td>H-Bond Acceptors</td>
+<td>rdMolDescriptors.CalcNumHBA</td>
+</tr>
+</tbody>
+</table>
+<p>Round the first three values to two decimal places. Return SMILES
+(original input), Canonical isomeric SMILES, Molecular Formula, Formal
+Charge, Fragments in input, Salt policy, Stereocentres and error.</p>
+<p>Count fragments before selection. Keep all by default. When
+strip_salts is True and there are multiple fragments, keep the first
+fragment with the most heavy atoms. Preserve its charge. Set Salt policy
+to “input kept as given” or “largest fragment kept” as appropriate.</p>
+<p>Use zero-based atom indices in the selected molecule and R, S or ?
+labels, such as 1S. Separate multiple centres with a semicolon. Use
+“none” if there are no centres. Return None for error on success. For
+invalid, empty or non-string input, return the original input and an
+error message without calculated descriptors.</p>
+<h2 id="p4-try-one-molecule">P4. Try one molecule</h2>
+<blockquote>
+<p>Follow the reviewed specification. Write my_calculator.py. Explain
+each step before I run it. Test ethanol (CCO) under an if
+<code>__name__ == "__main__"</code> guard. Keep the calculation separate
+from file handling.</p>
+</blockquote>
+<blockquote>
+<p>確認済みの仕様に従い、my_calculator.py
+を作成してください。実行前に各処理を説明し、直接実行したときだけエタノール（CCO）をテストしてください。計算とファイル処理は分けてください。</p>
+</blockquote>
+<p>Review the chemical assumptions and save the response. Check for
+46.07 g/mol. The supplied initial script is a teaching example. Your
+agent may generate different code.</p>
+<h2 id="p5-read-the-sample-file">P5. Read the sample file</h2>
+<blockquote>
+<p>Write my_batch.py. Import calculate_properties from my_calculator.py.
+Read the name and smiles columns in data/example_input.csv. Write
+my_output.csv in the original order. Keep invalid rows with an error
+message. Count successful and failed rows.</p>
+</blockquote>
+<blockquote>
+<p>my_batch.py を作り、my_calculator.py から calculate_properties
+を読み込んでください。data/example_input.csv の name 列と smiles
+列を読み、元の順序で my_output.csv
+に保存してください。無効な行にもエラーを記録し、成功と失敗の件数を示してください。</p>
+</blockquote>
+<p>Check for seven successful rows and one error. Ibuprofen must follow
+the invalid entry.</p>
+<h2 id="p6-trace-an-unexpected-result">P6. Trace an unexpected
+result</h2>
+<blockquote>
+<p>Suppose sodium acetate gives −1 instead of 0. Which ions remain?
+Compare the input with the selected structure. Explain whether the rule
+or the implementation needs revision. Leave the reference values
+unchanged and wait for my approval.</p>
+</blockquote>
+<blockquote>
+<p>酢酸ナトリウムの電荷が想定した 0 ではなく −1
+になったとします。どのイオンが残っていますか。入力と選択後の構造を比較し、規則と実装のどちらを見直すべきか説明してください。参照値は変えず、私の確認を待ってください。</p>
+</blockquote>
+<p>This is a hypothetical discrepancy. Check the fragment setting before
+changing the code.</p>
+<h2 id="p7-add-a-web-interface">P7. Add a web interface</h2>
+<blockquote>
+<p>Write my_app.py in Streamlit. Import the same function from
+my_calculator.py for single SMILES and CSV input. Show the selected
+species, charge, units and errors. Allow CSV download without saving
+uploads to disk.</p>
+</blockquote>
+<blockquote>
+<p>Streamlit で my_app.py を作ってください。SMILES の個別入力と CSV
+入力に同じ計算関数を使い、選択した化学種、電荷、単位、エラーを表示してください。入力をディスクに保存せず、結果を
+CSV でダウンロードできるようにしてください。</p>
+</blockquote>
+<p>Compare the single and batch outputs for the same structure and
+fragment setting.</p>
+<h2 id="p8-repeat-the-tests-online">P8. Repeat the tests online</h2>
+<blockquote>
+<p>Prepare a README and requirements.txt. Explain how to deploy from
+GitHub to Streamlit Community Cloud and repeat the checks online. List
+files to exclude. Do not publish anything.</p>
+</blockquote>
+<blockquote>
+<p>README と requirements.txt を作成し、GitHub から Streamlit Community
+Cloud
+に公開する方法と、公開後に同じテストを行う方法を説明してください。除外するファイルを示し、実際の公開は行わないでください。</p>
+</blockquote>
+<p>Review sharing permissions before following the optional hosting
+exercise in S5.</p>
+<h1 id="s3-from-one-molecule-to-a-csv-file">S3. From one molecule to a
+CSV file</h1>
+<h2 id="check-the-calculation-before-you-run-it">Check the calculation
+before you run it</h2>
+<p>Read the function or ask the agent to explain it line by line. Which
+structure reaches RDKit? Does the code silently remove a counterion?
+Confirm that the function returns a result for one input before adding a
+loop. Run only code you have reviewed.</p>
+<p>In the notebook, use steps 2 and 3. For local Python, run the
+following commands separately.</p>
+<pre><code>python si/calculator_v1_first_draft.py
+python si/calculator_v2_validated.py</code></pre>
+<p>The initial script prints ethanol and caffeine. The revised script
+also demonstrates how to report chemical identity and handle an invalid
+input. A warning about C1CC is expected. The first script assumes valid
+input and is intentionally incomplete.</p>
+<h3 id="what-does-the-output-mean">What does the output mean?</h3>
+<p>The field Molecular Weight contains the RDKit MolWt value. For
+ethanol (CCO), the corresponding molar mass is 46.07 g/mol. The LogP
+field gives a calculated estimate. TPSA is the topological polar surface
+area in Å².</p>
+<h2 id="read-the-file-in-order">Read the file in order</h2>
+<pre><code>python si/batch_calculator.py data/example_input.csv my_output.csv</code></pre>
+<p>Open my_output.csv alongside data/example_output.csv. Count the data
+rows without the header. Keep the failed row so that names and results
+stay aligned.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>Input</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ethanol</td>
+<td>46.07 g/mol</td>
+</tr>
+<tr class="even">
+<td>2–3</td>
+<td>Caffeine and aspirin</td>
+<td>194.19 and 180.16 g/mol</td>
+</tr>
+<tr class="odd">
+<td>4–5</td>
+<td>L-alanine and D-alanine</td>
+<td>1S and 1R for this input order</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Sodium acetate</td>
+<td>Two fragments, net charge 0</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>C1CC</td>
+<td>Incomplete ring. Record an error.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ibuprofen</td>
+<td>206.28 g/mol. Processing continues.</td>
+</tr>
+</tbody>
+</table>
+<p>The label 10? indicates that the configuration at atom index 10 is
+unspecified. It does not identify a racemic sample. Atom indices depend
+on the order of the input.</p>
+<h2 id="if-the-output-differs">If the output differs</h2>
+<p>Give the assistant the input, expected value, observed value and
+source of your expectation. Include a short error message if available.
+Review the proposed change, then repeat the original test. Keep the
+expected values fixed.</p>
+<h1 id="s4-checking-the-chemistry">S4. Checking the chemistry</h1>
+<h2 id="reproduce-figure-1c">Reproduce Figure 1c</h2>
+<p>Run notebook step 4 or the two commands below separately. The initial
+script deliberately fails some checks and the checker returns exit code
+1. The revised example should return 0.</p>
+<pre><code>python scripts/validate_calculator.py si/calculator_v1_first_draft.py
+python scripts/validate_calculator.py si/calculator_v2_validated.py</code></pre>
+<h3 id="table-s1-checks-passed-by-the-two-teaching-scripts">Table S1.
+Checks passed by the two teaching scripts</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Initial</th>
+<th>Revised</th>
+<th>What is counted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1 Execution</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>Each valid input returns three descriptor fields.</td>
+</tr>
+<tr class="even">
+<td>L2 Invalid input</td>
+<td>0/4</td>
+<td>4/4</td>
+<td>C1CC, empty text, spaces and None give an error without scores.</td>
+</tr>
+<tr class="odd">
+<td>L3 Numerical agreement</td>
+<td>24/24</td>
+<td>24/24</td>
+<td>Three values for each of eight valid molecules.</td>
+</tr>
+<tr class="even">
+<td>L4 Chemical checks</td>
+<td>0/13</td>
+<td>13/13</td>
+<td>Eight property groups, three stereo checks and two salt checks.</td>
+</tr>
+<tr class="odd">
+<td>L5 Repeatability</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>Three identical results per input within one process.</td>
+</tr>
+</tbody>
+</table>
+<p>The logs in checks/ record each test. A missing field counts as a
+failed check. The initial script retains the original SMILES but omits
+the explicit configuration. Its L4 count does not mean that it generated
+13 incorrect structures.</p>
+<h3 id="why-do-both-scripts-pass-all-24-numerical-checks">Why do both
+scripts pass all 24 numerical checks?</h3>
+<p>The test compares Molecular Weight, LogP and TPSA with
+data/validation_set.csv. Each rounded value has an absolute tolerance of
+0.01. The same RDKit release produced the stored table. Agreement shows
+consistency with this implementation. It cannot establish experimental
+accuracy.</p>
+<p>The reference table has eight valid structures and one invalid entry.
+It differs from the eight-row batch example in S3. L2 uses four separate
+invalid inputs. L4 checks the formula, formal charge, fragment count and
+both hydrogen-bond counts together for each valid molecule.</p>
+<h2 id="test-your-own-script">Test your own script</h2>
+<p>Review my_calculator.py first. The checker imports and executes it.
+Compare the field names with P3 before interpreting any failure.</p>
+<pre><code>python scripts/validate_calculator.py my_calculator.py</code></pre>
+<p>A missing key can indicate a naming mismatch. Check the returned
+dictionary, then decide whether the chemical rule or the implementation
+needs revision.</p>
+<h2 id="s4-worked-examples">S4. Worked examples</h2>
+<h3 id="alanine-and-stereochemistry-figure-1b">Alanine and
+stereochemistry (Figure 1b)</h3>
+<p>Both alanine enantiomers give 89.09 g/mol, calculated logP −0.58 and
+TPSA 63.32 Å². Which output tells them apart? Compare the stereocentre
+labels for the specific strings below.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>SMILES</th>
+<th>Stereocentres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L-alanine</td>
+<td>C<a href="C(=O)O">C@@H</a>N</td>
+<td>1S</td>
+</tr>
+<tr class="even">
+<td>D-alanine</td>
+<td>C<a href="C(=O)O">C@H</a>N</td>
+<td>1R</td>
+</tr>
+<tr class="odd">
+<td>Unspecified</td>
+<td>CC(N)C(=O)O</td>
+<td>1?</td>
+</tr>
+</tbody>
+</table>
+<p>The 1 denotes the zero-based atom index for these inputs. The meaning
+of @ and @@ depends on the order of neighbouring atoms. Compare the
+assigned configurations when the input order changes.</p>
+<h3 id="selecting-acetate-and-adding-a-proton">Selecting acetate and
+adding a proton</h3>
+<p>Run notebook step 5 or follow S5. Keep both ions first. Then select
+the largest fragment and compare it with acetic acid entered
+separately.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Species</th>
+<th>Formula</th>
+<th>Molar mass (g/mol)</th>
+<th>Net charge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sodium acetate</td>
+<td>C₂H₃NaO₂</td>
+<td>82.03</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Acetate</td>
+<td>C₂H₃O₂⁻</td>
+<td>59.04</td>
+<td>−1</td>
+</tr>
+<tr class="odd">
+<td>Acetic acid</td>
+<td>C₂H₄O₂</td>
+<td>60.05</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The default input CC(=O)[O-].[Na+] contains two fragments. Selecting
+acetate retains its negative charge. To obtain acetic acid, enter
+CC(=O)O. The selection step adds no proton. The program counts the
+fragments in the original input even after selection.</p>
+<h3 id="same-formula-different-bonding">Same formula, different
+bonding</h3>
+<p>Both 2-pyridone and 2-hydroxypyridine have formula C₅H₅NO. For the
+structures in the reference table, RDKit counts one and two
+hydrogen-bond acceptors, respectively. Each has one donor. Inspect the
+input structures before explaining the difference.</p>
+<h3 id="from-a-docking-question-to-a-function-figure-2">From a docking
+question to a function (Figure 2)</h3>
+<p>Ask, “How can I automate docking for a set of ligands? Before writing
+code, list the tasks and a test for each.” Compare the reply with Figure
+2b. Pick one task, such as measuring a distance.</p>
+<p>Give the agent data/4m2u_sites.pdb and ask, “Write a Python function
+that reports the closest ligand nitrogen to zinc in 4M2U and gives both
+Zn–N distances in Å.”</p>
+<p>Run notebook step 6 or python scripts/check_4m2u.py. In chain A, the
+distances from Zn301 to dorzolamide (ETS 302) are 2.04 Å for N13
+(sulfonamide) and 6.79 Å for N14 (ethylamino). The published docking
+analysis reported a contact with N14 [5].</p>
+<p>The revised pKaNET Cloud+ rule changed the predicted net charge at pH
+7.4 from +1 to 0 [5]. Crystal distances cannot establish proton
+positions. Figure 2c includes His94, His96 and His119 (PyMOL). The file
+contains only zinc and the ligand. Source:
+doi.org/10.2210/pdb4M2U/pdb.</p>
+<h1 id="s5-building-and-sharing-the-application">S5. Building and
+sharing the application</h1>
+<h2 id="run-the-supplied-streamlit-app">Run the supplied Streamlit
+app</h2>
+<p>Use the local environment from S1. Run the following command from the
+folder containing README.md and open the local address printed in the
+terminal.</p>
+<pre><code>python -m streamlit run si/app.py</code></pre>
+<p>The app imports the revised function used in S3. If you built your
+own app in P7, use python -m streamlit run my_app.py instead. Keep the
+two projects separate.</p>
+<h3 id="table-s2-manual-checks-for-the-interface">Table S2. Manual
+checks for the interface</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Enter CCO.</td>
+<td>Ethanol gives 46.07 g/mol.</td>
+</tr>
+<tr class="even">
+<td>Enter CC(=O)[O-].[Na+] with fragment selection off.</td>
+<td>The complete input gives 82.03 g/mol and charge 0.</td>
+</tr>
+<tr class="odd">
+<td>Turn on the largest-fragment option.</td>
+<td>Acetate gives 59.04 g/mol and charge −1.</td>
+</tr>
+<tr class="even">
+<td>Enter CC(=O)O.</td>
+<td>Acetic acid gives 60.05 g/mol and charge 0.</td>
+</tr>
+<tr class="odd">
+<td>Turn selection off. Upload data/example_input.csv in the batch
+tab.</td>
+<td>Seven rows succeed. The invalid row remains visible and ibuprofen
+follows it.</td>
+</tr>
+</tbody>
+</table>
+<p>Download the table and compare each result with the same input in the
+single-molecule tab. Press Ctrl+C in the terminal to stop the server.
+Run the interface tests locally with the command below.</p>
+<pre><code>python scripts/check_interfaces.py</code></pre>
+<p>These checks use Streamlit’s test interface. They do not verify a
+public URL or a browser download.</p>
+<h2 id="optional-hosting-exercise">Optional hosting exercise</h2>
+<ol type="1">
+<li>Include si/app.py, si/calculator_v2_validated.py and
+si/requirements.txt in a GitHub repository that you are allowed to
+share. Keep the si folder and exclude private files.</li>
+<li>At <a
+href="https://share.streamlit.io/">https://share.streamlit.io/</a>
+select the repository, branch and entry file si/app.py. Use Python 3.12
+if available. Review access settings and the installation log.</li>
+<li>Repeat Table S2 at the hosted URL using public examples. Record the
+commit and any dependency changes. Ask a reader to confirm access.</li>
+</ol>
+<p>Google Colab provides a temporary notebook session. A hosting service
+provides a link to the app. Hugging Face Spaces and Render are other
+hosting options with different setup requirements. Check current
+pricing, limits and privacy settings before sharing.</p>
+<h1 id="s6-reproducibility-and-further-development">S6. Reproducibility
+and further development</h1>
+<h2 id="reproduce-the-supplied-results">Reproduce the supplied
+results</h2>
+<p>The local checks used Python 3.12.16, RDKit 2026.09.3, pandas 3.0.5
+and Streamlit 1.69.0. The labels “initial” and “revised” refer to the
+two teaching scripts. They do not identify independent AI
+generations.</p>
+<p>To inspect the source of the numerical values, run the command below.
+Compare data/regenerated.csv with data/validation_set.csv by field. The
+original reference table remains unchanged.</p>
+<pre><code>python scripts/build_validation_set.py</code></pre>
+<p>Repeating a function three times in one process checks short-term
+repeatability. To test portability, repeat S3–S5 in a clean installation
+and record any differences.</p>
+<h2 id="record-your-own-development-process">Record your own development
+process</h2>
+<p>Keep the approved P3 specification, the P4 request and the first
+script before editing. Save each revision with a brief explanation.
+Record who checked the scientific assumptions and what the assistant
+contributed.</p>
+<h3
+id="table-s3-optional-worksheet-for-three-separate-code-generations">Table
+S3. Optional worksheet for three separate code generations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>Run 1</th>
+<th>Run 2</th>
+<th>Run 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model, tool and date</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Prompt and file versions</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Python and RDKit versions</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>L1–L5 counts</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>First failure and repair</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Use a fresh conversation for each run and keep the prompt, settings
+and supplied files fixed. Record an import failure as a failure. Test
+repairs separately. This worksheet is blank by design. Three examples
+cannot establish a model’s overall success rate.</p>
+<h2 id="share-only-what-you-can-release">Share only what you can
+release</h2>
+<p>Keep passwords, unpublished structures and confidential data out of
+public prompts and repositories. Check permissions for any plugins.
+Archive the reviewed code, input data, dependency versions and test logs
+with a release identifier. A hosted app may change.</p>
+<h2 id="a-question-for-the-next-project">A question for the next
+project</h2>
+<p>If several agents divide a larger task, such as dynamic docking with
+DFDD (Letter, reference 7), which decisions require a chemist’s review?
+Choose one decision and write down the evidence you would request before
+accepting it.</p>
+</html>

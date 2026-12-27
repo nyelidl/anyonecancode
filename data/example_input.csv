@@ -1,0 +1,9 @@
+name,smiles
+Ethanol,CCO
+Caffeine,Cn1cnc2c1c(=O)n(C)c(=O)n2C
+Aspirin,CC(=O)Oc1ccccc1C(=O)O
+L-alanine,C[C@@H](C(=O)O)N
+D-alanine,C[C@H](C(=O)O)N
+Sodium acetate,CC(=O)[O-].[Na+]
+Broken entry,C1CC
+Ibuprofen,CC(C)Cc1ccc(cc1)C(C)C(=O)O
