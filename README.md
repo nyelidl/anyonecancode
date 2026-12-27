@@ -42,3 +42,7 @@ The revised teaching script passes 57 checks. The initial script deliberately fa
 ![Planning a docking workflow and checking one function](Figure2_Final.png)
 
 The [coordinate excerpt](data/4m2u_sites.pdb) contains only zinc and dorzolamide from [PDB 4M2U](https://doi.org/10.2210/pdb4M2U/pdb). The exercise measures crystal distances without running docking. See [Anyone Can Dock](https://doi.org/10.1186/s13321-026-01306-2) for the underlying study.
+
+## Three separate code generations (Table S3)
+
+See [Section S6](si/S6_reproducibility.md) and download the [prompt, first responses, scripts and validation logs](Table_S3_Three_Runs.zip). These three runs are separate from the two teaching scripts in Figure 1c.

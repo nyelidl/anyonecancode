@@ -305,19 +305,26 @@ Repeating a function three times in one process checks short-term repeatability.
 
 ## Record your own development process
 
-Keep the approved P3 specification, the P4 request and the first script before editing. Save each revision with a brief explanation. Record who checked the scientific assumptions and what the assistant contributed.
+Keep the prompts, original code, software versions and validation results for each run. Document any errors and subsequent corrections.
 
-### Table S3. Optional worksheet for three separate code generations
+On 27 December 2026, we supplied the same English specification (P3) and coding prompt (P4) to three OpenAI Codex agents in separate contexts. Each first script was tested without modification using Python 3.12.16 and RDKit 2026.09.3. The exact model snapshot and sampling settings were unavailable.
 
-| Record | Run 1 | Run 2 | Run 3 |
-|---|---|---|---|
-| Model, tool and date | | | |
-| Prompt and file versions | | | |
-| Python and RDKit versions | | | |
-| L1–L5 counts | | | |
-| First failure and repair | | | |
+### Table S3. Validation results for three separately generated scripts
 
-Use a fresh conversation for each run and keep the prompt, settings and supplied files fixed. Record an import failure as a failure. Test repairs separately. This worksheet is blank by design. Three examples cannot establish a model’s overall success rate.
+| Validation | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| L1 Execution | 8/8 | 8/8 | 8/8 |
+| L2 Invalid input | 4/4 | 4/4 | 4/4 |
+| L3 Numerical agreement | 24/24 | 24/24 | 24/24 |
+| L4 Chemical checks | 13/13 | 13/13 | 13/13 |
+| L5 Repeatability | 8/8 | 8/8 | 8/8 |
+| **Total** | **57/57** | **57/57** | **57/57** |
+| First failure | None | None | None |
+| Repair | None | None | None |
+
+All three implementations differed and passed all checks in Table S1. These results apply only to the examples tested. Figure 1c compares two teaching scripts in a separate exercise.
+
+The file Table_S3_Three_Runs.zip in the repository root contains the prompt, original responses, scripts, validation logs and results. Extract it into a separate folder and follow its README.md.
 
 ## Share only what you can release
 
