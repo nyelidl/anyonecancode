@@ -1,0 +1,62 @@
+PASS Ethanol
+PASS Caffeine
+PASS Acetic acid
+PASS Sodium acetate
+PASS L-alanine
+PASS D-alanine
+PASS 2-Pyridone
+PASS 2-Hydroxypyridine
+PASS reject 'C1CC'
+PASS reject ''
+PASS reject '   '
+PASS reject None
+PASS Ethanol Molecular Weight
+PASS Ethanol LogP
+PASS Ethanol TPSA
+PASS Ethanol formula, charge, fragments and H-bond counts
+PASS Caffeine Molecular Weight
+PASS Caffeine LogP
+PASS Caffeine TPSA
+PASS Caffeine formula, charge, fragments and H-bond counts
+PASS Acetic acid Molecular Weight
+PASS Acetic acid LogP
+PASS Acetic acid TPSA
+PASS Acetic acid formula, charge, fragments and H-bond counts
+PASS Sodium acetate Molecular Weight
+PASS Sodium acetate LogP
+PASS Sodium acetate TPSA
+PASS Sodium acetate formula, charge, fragments and H-bond counts
+PASS L-alanine Molecular Weight
+PASS L-alanine LogP
+PASS L-alanine TPSA
+PASS L-alanine formula, charge, fragments and H-bond counts
+PASS D-alanine Molecular Weight
+PASS D-alanine LogP
+PASS D-alanine TPSA
+PASS D-alanine formula, charge, fragments and H-bond counts
+PASS 2-Pyridone Molecular Weight
+PASS 2-Pyridone LogP
+PASS 2-Pyridone TPSA
+PASS 2-Pyridone formula, charge, fragments and H-bond counts
+PASS 2-Hydroxypyridine Molecular Weight
+PASS 2-Hydroxypyridine LogP
+PASS 2-Hydroxypyridine TPSA
+PASS 2-Hydroxypyridine formula, charge, fragments and H-bond counts
+PASS L-alanine configuration (fixed input order)
+PASS D-alanine configuration (fixed input order)
+PASS unassigned alanine
+PASS whole salt policy
+PASS acetate after fragment selection
+PASS Ethanol repeatability
+PASS Caffeine repeatability
+PASS Acetic acid repeatability
+PASS Sodium acetate repeatability
+PASS L-alanine repeatability
+PASS D-alanine repeatability
+PASS 2-Pyridone repeatability
+PASS 2-Hydroxypyridine repeatability
+L1 8/8
+L2 4/4
+L3 24/24
+L4 13/13
+L5 8/8

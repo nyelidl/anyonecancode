@@ -1,0 +1,1 @@
+{'SMILES': 'CCO', 'Canonical isomeric SMILES': 'CCO', 'Molecular Formula': 'C2H6O', 'Formal Charge': 0, 'Fragments in input': 1, 'Salt policy': 'input kept as given', 'Stereocentres': 'none', 'Molecular Weight': 46.07, 'LogP': -0.0, 'TPSA': 20.23, 'H-Bond Donors': 1, 'H-Bond Acceptors': 1, 'error': None}

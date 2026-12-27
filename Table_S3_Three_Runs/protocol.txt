@@ -1,0 +1,9 @@
+Study date: 2026-12-27
+Tool: OpenAI Codex, three separate subagent contexts in one session (run1, run2, run3).
+Model: inherited parent model with no model override on any call. Exact serving snapshot, random seed and temperature were not exposed.
+Design: three separately initiated calls with fork_turns="none". No parent conversation passed. Shared filesystem, separate contexts. The validation set and checker were not supplied as prompt content. No repair prompts. No claims of statistical independence.
+Input: prompt.txt (P3 requirements + English P4 from the Final SI, with fixed version and output instructions).
+Collection message (same in all three calls):
+Independent generation. Only read trial/prompt.txt as the user prompt. No other files or prior examples. Respond to that prompt once. For collection only, use a shell command with mktemp -d trial/sample.XXXXXX to write your entire answer including fenced Python and explanation to response.md in that new folder, then report only the path to me. Do not test, run or revise generated Python. The no-tools restriction in the prompt is for solving the problem, not this collection procedure.
+
+Code was extracted from the first Python fence, retaining original bytes inside the block. Each candidate was evaluated in its own Python process. Outputs under check.* belong to the fixed checker and ethanol.* to the main-guard example. Expected RDKit diagnostics for deliberately invalid inputs can appear on stderr. Results concern the initial generated scripts only. The supplied checker does not test every specification item.
